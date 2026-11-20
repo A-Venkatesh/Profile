@@ -83,25 +83,25 @@
                 <mat-divider></mat-divider>
                 <div *ngIf="isString(profile.skills[skillCategory][0])">
                   <p-chip *ngFor="let skill of profile.skills[skillCategory]"
-                          [label]="skill"
+                          [label]="asString(skill)"
                           [image]="getSkillImage(skill)"
-                          [alt]="skill"
+                          [alt]="asString(skill)"
                           class="grayscale-chip" />
                 </div>
                 <div *ngIf="!isString(profile.skills[skillCategory][0])">
                   <div *ngFor="let skill of profile.skills[skillCategory]">
                     <div *ngIf="!isString(skill)">
                       <div class="icon-text">
-                        <p-avatar [image]="getSkillImage(skill.name)" styleClass="mr-2" size="normal" shape="circle" />
-                        <strong>{{ skill.name }}:</strong>
+                        <p-avatar [image]="getSkillImage(asSkillDetails(skill).name)" styleClass="mr-2" size="normal" shape="circle" />
+                        <strong>{{ asSkillDetails(skill).name }}:</strong>
                       </div>
                       <div>
-                        <p-chip *ngFor="let detail of skill.details" [label]="detail" [image]="getSkillImage(detail)" class="grayscale-chip"
+                        <p-chip *ngFor="let detail of asSkillDetails(skill).details" [label]="detail" [image]="getSkillImage(detail)" class="grayscale-chip"
                           [alt]="detail" />
                       </div>
                     </div>
                     <div *ngIf="isString(skill)">
-                      <p-chip [label]="skill" [image]="getSkillImage(skill)" [alt]="skill" />
+                      <p-chip [label]="asString(skill)" [image]="getSkillImage(skill)" [alt]="asString(skill)" />
                     </div>
                   </div>
                 </div>

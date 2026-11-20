@@ -7,7 +7,7 @@ import { NavigationService } from './service/navigation.service';
 import { LayoutService } from './service/layout.service';
 import { SkillService } from './service/skill.service';
 import { fadeInAnimation, slideInAnimation } from './service/animation.service';
-import { Profile } from './data/profile.interface';
+import { Profile, SkillDetails } from './data/profile.interface';
 import { MenuItem } from 'primeng/api';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -91,11 +91,20 @@ export class ProfileComponent implements OnInit {
     this.navigationService.scrollToFragment(fragment);
   }
 
-  getSkillImage(skill: string): string {
-    return this.skillService.getSkillImage(skill);
+  getSkillImage(skill: string | SkillDetails): string {
+    const skillName = typeof skill === 'string' ? skill : skill.name;
+    return this.skillService.getSkillImage(skillName);
   }
 
-  isString(value: unknown): boolean {
-    return this.skillService.isString(value);
+  isString(value: unknown): value is string {
+    return typeof value === 'string';
+  }
+
+  asString(val: string | SkillDetails): string {
+    return typeof val === 'string' ? val : val.name;
+  }
+
+  asSkillDetails(val: string | SkillDetails): SkillDetails {
+    return val as SkillDetails;
   }
 }
