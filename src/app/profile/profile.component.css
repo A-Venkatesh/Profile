@@ -87,6 +87,17 @@ mat-card-header fa-icon {
   margin-bottom: 16px;
 }
 
+.contact-link {
+  color: inherit;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.contact-link:hover {
+  color: #0073e6;
+  text-decoration: underline;
+}
+
 .icon-buttons {
   display: flex;
   justify-content: center;
@@ -150,13 +161,6 @@ mat-divider {
 
 p-avatar {
   margin-right: 10px;
-}
-
-.icon-buttons {
-  display: flex;
-  justify-content: start;
-  gap: 10px;
-  margin-top: 10px;
 }
 
 :host ::ng-deep .p-dock {
@@ -306,12 +310,21 @@ p-avatar {
   height: 10%;
 }
 
-.icon-button:hover {
-  transform: scale(1.1);
+.repo-link {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  gap: 4px;
 }
 
-.icon-button {
-  transition: transform 0.3s ease;
+.repo-link a {
+  color: #0073e6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.repo-link a:hover {
+  text-decoration: underline;
 }
 
 @media only screen and (max-width: 600px) {
@@ -343,7 +356,6 @@ p-avatar {
   :host ::ng-deep .p-timeline-event-opposite,
   .p-timeline-event-content {
     display: none;
-
   }
 
   :host ::ng-deep .p-timeline-event-separator {

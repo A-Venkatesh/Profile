@@ -51,27 +51,7 @@ export interface Profile {
   about: string;
   displayPicture: string;
   skills: {
-    Languages: string[];
-    Frameworks: string[];
-    Testing: string[];
-    'Data Libraries': string[];
-    'Containerization': string[];
-    Tools: string[];
-    'Cloud Platforms': SkillDetails[];
-    Web: string[];
-    'Database Systems': string[];
-    OperatingSystems: string[];
-    'Version Control': string[];
-    'DevOps Tools': string[];
-    QualityAssurance: string[];
-    SiteReliability: string[];
-    MobileDevelopment: string[];
-    'Build Tools': string[];
-    Artifactory: string[];
-    DataFormats: string[];
-    'Development and Testing Tools': string[];
-    'Development Practices': Array<string | SkillDetails>;
-    Others: string[];
+    [category: string]: Array<string | SkillDetails>;
   };
   experience: Experience[];
   personalProjects: PersonalProject[];

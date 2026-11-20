@@ -1,14 +1,14 @@
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { CommonModule, NgOptimizedImage, isPlatformBrowser } from '@angular/common';
+import { Title, Meta } from '@angular/platform-browser';
 import { ProfileService } from './service/profile.service';
 import { DockService } from './service/dock.service';
 import { NavigationService } from './service/navigation.service';
 import { LayoutService } from './service/layout.service';
 import { SkillService } from './service/skill.service';
-import { AnimationService } from './service/animation.service';
+import { fadeInAnimation, slideInAnimation } from './service/animation.service';
+import { Profile } from './data/profile.interface';
 import { MenuItem } from 'primeng/api';
-import { NgOptimizedImage } from '@angular/common';
-import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
@@ -22,7 +22,6 @@ import { ChipModule } from 'primeng/chip';
 import { DockModule } from 'primeng/dock';
 import { ButtonModule } from 'primeng/button';
 import { TimelineModule } from 'primeng/timeline';
-import { trigger } from '@angular/animations';
 
 @Component({
   selector: 'app-profile',
@@ -45,18 +44,16 @@ import { trigger } from '@angular/animations';
   ],
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.css'],
-  animations: [
-    trigger('fadeIn', new AnimationService().getFadeInAnimation().definitions),
-    trigger('slideIn', new AnimationService().getSlideInAnimation().definitions)
-  ]
+  animations: [fadeInAnimation, slideInAnimation]
 })
 export class ProfileComponent implements OnInit {
-  profile: any;
+  profile!: Profile;
   faLinkedin = faLinkedin;
   faGithub = faGithub;
   items: MenuItem[] | undefined;
   dockPosition: 'bottom' | 'top' | 'left' | 'right' = 'left';
-  skillIcons: { [key: string]: string }
+  skillIcons: { [key: string]: string } = {};
+  skillColumns: any[][] = [];
 
   constructor(
     private profileService: ProfileService,
@@ -64,27 +61,26 @@ export class ProfileComponent implements OnInit {
     private navigationService: NavigationService,
     private layoutService: LayoutService,
     private skillService: SkillService,
-    @Inject(PLATFORM_ID) private platformId: any
-  ) { 
-    this.skillIcons = this.getSkillIcons();
-  }
+    private titleService: Title,
+    private metaService: Meta,
+    @Inject(PLATFORM_ID) private platformId: object
+  ) { }
 
   ngOnInit() {
-    
     this.profile = this.profileService.getProfile(this.getSubDomain());
     this.items = this.dockService.getDockItems(this.profile);
     this.dockPosition = this.layoutService.dockPosition;
+    this.skillIcons = this.skillService.getSkillIcons();
+    this.skillColumns = this.skillService.getSkillColumns(this.profile.skills);
+    this.titleService.setTitle(`${this.profile.name} – ${this.profile.role}`);
+    this.metaService.updateTag({ name: 'description', content: this.profile.about });
   }
 
-  getSubDomain() {
-    let subdomain = "";
+  getSubDomain(): string {
     if (isPlatformBrowser(this.platformId)) {
-      subdomain = window.location.hostname.split('.')[0];
-      console.log('Subdomain:', subdomain);
-    } else {
-      console.log('Running on the server, window is not defined.');
+      return window.location.hostname.split('.')[0];
     }
-    return subdomain;
+    return '';
   }
 
   jumpToSection(section: string | null) {
@@ -95,23 +91,11 @@ export class ProfileComponent implements OnInit {
     this.navigationService.scrollToFragment(fragment);
   }
 
-  onResize(event: any) {
-    this.layoutService.updateDockPosition();
-  }
-
-  getSkillColumns(): any[][] {
-    return this.skillService.getSkillColumns(this.profile.skills);
-  }
-
   getSkillImage(skill: string): string {
     return this.skillService.getSkillImage(skill);
   }
 
-  getSkillIcons() {
-    return this.skillService.getSkillIcons();
-  }
-
-  isString(value: any): boolean {
+  isString(value: unknown): boolean {
     return this.skillService.isString(value);
   }
 }
