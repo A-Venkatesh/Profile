@@ -78,6 +78,11 @@ export class ProfileComponent implements OnInit {
 
   getSubDomain(): string {
     if (isPlatformBrowser(this.platformId)) {
+      const params = new URLSearchParams(window.location.search);
+      const queryProfile = params.get('profile');
+      if (queryProfile) {
+        return queryProfile;
+      }
       return window.location.hostname.split('.')[0];
     }
     return '';
