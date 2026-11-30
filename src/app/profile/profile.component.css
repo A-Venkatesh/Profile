@@ -167,7 +167,7 @@ p-avatar {
   z-index: 1000;
 }
 
-:host ::ng-deep .p-dock-left .p-dock-item .p-menuitem-content .p-dock-link {
+:host ::ng-deep .p-dock-left .p-dock-item-link {
   width: 100px;
   height: 100px;
 }
@@ -223,6 +223,15 @@ p-avatar {
 
 :host ::ng-deep .p-fieldset-legend {
   margin: 15px;
+}
+
+:host ::ng-deep .p-fieldset:not(.p-fieldset-toggleable) > .p-fieldset-legend {
+  padding: 0;
+  border: 0;
+}
+
+:host ::ng-deep .p-fieldset-legend > .p-fieldset-legend-label:empty {
+  display: block;
 }
 
 :host ::ng-deep .card .p-fieldset-legend {
@@ -305,9 +314,9 @@ p-avatar {
   z-index: 1000;
 }
 
-:host ::ng-deep .p-dock-bottom .p-dock-item .p-menuitem-content .p-dock-link {
-  width: 100%;
-  height: 10%;
+:host ::ng-deep .p-dock-bottom .p-dock-item-link {
+  width: auto;
+  height: auto;
 }
 
 .repo-link {
@@ -331,11 +340,6 @@ p-avatar {
   :host ::ng-deep .p-dock {
     z-index: 1000;
     width: 100%;
-  }
-
-  :host ::ng-deep .p-dock-bottom .p-dock-item .p-menuitem-content .p-dock-link {
-    width: 100%;
-    height: 10%;
   }
 
   .profile-card {

@@ -1,7 +1,39 @@
 /* You can add global styles to this file, and also import other style files */
-@import "primeng/resources/themes/aura-light-indigo/theme.css";
-@import "primeng/resources/primeng.css";
 @import "primeflex/primeflex.css";
 html, body { height: 100%; font-size: 13px; }
 
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Match the original Aura dock shell and whole-item magnification. */
+.dock-window .p-dock {
+  font-size: 1rem;
+  --p-dock-border-radius: 0.5rem;
+}
+
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .dock-window .p-dock-left .p-dock-item {
+    transform-origin: center left;
+    margin-block: var(--dock-hover-spacing, 0);
+  }
+
+  .dock-window .p-dock-bottom .p-dock-item {
+    transform-origin: center bottom;
+    margin-inline: var(--dock-hover-spacing, 0);
+  }
+
+  .dock-window .p-dock-item[data-dock-distance="0"] {
+    --dock-hover-spacing: 1.5rem;
+    transform: scale(1.6);
+    z-index: 1;
+  }
+
+  .dock-window .p-dock-item[data-dock-distance="1"] {
+    --dock-hover-spacing: 1.3rem;
+    transform: scale(1.4);
+  }
+
+  .dock-window .p-dock-item[data-dock-distance="2"] {
+    --dock-hover-spacing: 0.9rem;
+    transform: scale(1.2);
+  }
+}

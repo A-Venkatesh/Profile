@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { CommonModule, NgOptimizedImage, isPlatformBrowser } from '@angular/common';
+import { NgOptimizedImage, isPlatformBrowser } from '@angular/common';
 import { Title, Meta } from '@angular/platform-browser';
 import { ProfileService } from './service/profile.service';
 import { DockService } from './service/dock.service';
@@ -19,15 +19,13 @@ import { FieldsetModule } from 'primeng/fieldset';
 import { AvatarModule } from 'primeng/avatar';
 import { PanelModule } from 'primeng/panel';
 import { ChipModule } from 'primeng/chip';
-import { DockModule } from 'primeng/dock';
+import { Dock, DockModule, DockPassThrough } from 'primeng/dock';
 import { ButtonModule } from 'primeng/button';
 import { TimelineModule } from 'primeng/timeline';
 
 @Component({
   selector: 'app-profile',
-  standalone: true,
   imports: [
-    CommonModule,
     NgOptimizedImage,
     MatCardModule,
     MatIconModule,
@@ -51,6 +49,14 @@ export class ProfileComponent implements OnInit {
   faLinkedin = faLinkedin;
   faGithub = faGithub;
   items: MenuItem[] | undefined;
+  readonly dockPassThrough: DockPassThrough = {
+    item: options => {
+      // PrimeNG tracks the hovered index, but no longer styles its neighbors.
+      const { instance, context } = options as typeof options & { instance: Dock; context: { index: number } };
+      const distance = Math.abs(instance.currentIndex - context.index);
+      return { 'data-dock-distance': instance.currentIndex >= 0 && distance <= 2 ? distance : null };
+    }
+  };
   skillIcons: { [key: string]: string } = {};
   skillColumns: any[][] = [];
 
