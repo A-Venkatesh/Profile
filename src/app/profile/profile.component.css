@@ -225,6 +225,15 @@ p-avatar {
   margin: 15px;
 }
 
+:host ::ng-deep .p-fieldset:not(.p-fieldset-toggleable) > .p-fieldset-legend {
+  padding: 0;
+  border: 0;
+}
+
+:host ::ng-deep .p-fieldset-legend > .p-fieldset-legend-label:empty {
+  display: block;
+}
+
 :host ::ng-deep .card .p-fieldset-legend {
   margin: 5px;
 }
