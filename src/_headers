@@ -4,3 +4,9 @@
   Content-Security-Policy: base-uri 'self'; frame-ancestors 'none'; object-src 'none';
   Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;
   Permissions-Policy: camera=(), geolocation=(), microphone=()
+
+# Start with a short HSTS window on the verified production hosts.
+https://venkatesh.theengineer.work/*
+  Strict-Transport-Security: max-age=300
+https://neha.theengineer.work/*
+  Strict-Transport-Security: max-age=300
