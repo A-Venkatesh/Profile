@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { CommonModule, NgOptimizedImage, isPlatformBrowser } from '@angular/common';
+import { NgOptimizedImage, isPlatformBrowser } from '@angular/common';
 import { Title, Meta } from '@angular/platform-browser';
 import { ProfileService } from './service/profile.service';
 import { DockService } from './service/dock.service';
@@ -25,9 +25,7 @@ import { TimelineModule } from 'primeng/timeline';
 
 @Component({
   selector: 'app-profile',
-  standalone: true,
   imports: [
-    CommonModule,
     NgOptimizedImage,
     MatCardModule,
     MatIconModule,

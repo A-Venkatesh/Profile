@@ -1,282 +1,315 @@
-<div *ngIf="profile">
-
-<div class="profile-container" [@slideIn]>
-
-    <mat-card id="about" class="profile-card" [@fadeIn]>
-      <p-fieldset class="m-4">
-        <mat-card-content>
-          <div class="profile-header-content">
-            <div class="profile-avatar">
-              <img [ngSrc]="profile.displayPicture" alt="Profile Picture" ngOptimizedImage width="250" height="250"
-                class="avatar-image" />
-            </div>
-            <mat-card-title class="name">{{ profile.name }}</mat-card-title>
-            <mat-card-subtitle class="role">{{ profile.role }}</mat-card-subtitle>
-            <table class="quote">
-              <tr>
-                <td> <mat-icon aria-hidden="false">format_quote</mat-icon></td>
-                <td> <p>I am a passionate developer always eager to learn and implement new technologies.</p></td>
-              </tr>
-            </table>
-          </div>
-          <div class="icon-text location">
-            <mat-icon aria-hidden="false">place</mat-icon>
-            <p>{{ profile.location }}</p>
-          </div>
-          <div class="contact-info">
-            <div class="icon-text">
-              <mat-icon aria-hidden="false">phone</mat-icon>
-              <a [href]="'tel:' + profile.phone" class="contact-link">{{ profile.phone }}</a>
-            </div>
-            <div class="icon-text">
-              <mat-icon aria-hidden="false">email</mat-icon>
-              <a [href]="'mailto:' + profile.email" class="contact-link">{{ profile.email }}</a>
-            </div>
-            <div class="icon-buttons">
-              <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer" class="icon-button">
-                <fa-icon [icon]="faLinkedin" size="2x"></fa-icon>
-              </a>
-              <a [href]="profile.github" target="_blank" rel="noopener noreferrer" class="icon-button">
-                <fa-icon [icon]="faGithub" size="2x"></fa-icon>
-              </a>
-            </div>
-          </div>
-        </mat-card-content>
-      </p-fieldset>
-    </mat-card>
-
-    <!-- About Section -->
-    <mat-card class="profile-card" [@fadeIn]>
-      <mat-card-content>
-        <p-fieldset>
-          <ng-template pTemplate="header">
-            <div class="flex align-items-center gap-2 px-2">
-              <mat-icon aria-hidden="false">person</mat-icon>
-              <mat-card-title>About</mat-card-title>
-            </div>
-          </ng-template>
-          <div>
-            <p class="about-text">{{ profile.about }}</p>
-          </div>
-        </p-fieldset>
-      </mat-card-content>
-    </mat-card>
-
-    <!-- Technical Skills Section -->
-    <mat-card class="profile-card" id="skills" [@fadeIn]>
-      <mat-card-content>
-        <p-fieldset>
-          <ng-template pTemplate="header">
-            <div class="flex align-items-center gap-2 px-2">
-              <mat-icon aria-hidden="false">code</mat-icon>
-              <mat-card-title>Technical Skills</mat-card-title>
-            </div>
-          </ng-template>
-
-          <div class="skills-columns">
-            <div *ngFor="let column of skillColumns" class="skills-column">
-              <div *ngFor="let skillCategory of column" class="skills-section">
+@if (profile) {
+  <div>
+    <div class="profile-container" [@slideIn]>
+      <mat-card id="about" class="profile-card" [@fadeIn]>
+        <p-fieldset class="m-4">
+          <mat-card-content>
+            <div class="profile-header-content">
+              <div class="profile-avatar">
+                <img [ngSrc]="profile.displayPicture" alt="Profile Picture" ngOptimizedImage width="250" height="250"
+                  class="avatar-image" />
+                </div>
+                <mat-card-title class="name">{{ profile.name }}</mat-card-title>
+                <mat-card-subtitle class="role">{{ profile.role }}</mat-card-subtitle>
+                <table class="quote">
+                  <tr>
+                    <td> <mat-icon aria-hidden="false">format_quote</mat-icon></td>
+                    <td> <p>I am a passionate developer always eager to learn and implement new technologies.</p></td>
+                  </tr>
+                </table>
+              </div>
+              <div class="icon-text location">
+                <mat-icon aria-hidden="false">place</mat-icon>
+                <p>{{ profile.location }}</p>
+              </div>
+              <div class="contact-info">
                 <div class="icon-text">
-                  <mat-icon aria-hidden="false">{{ skillIcons[skillCategory] }}</mat-icon>
-                  <h5 class="skills-heading">{{ skillCategory }}</h5>
+                  <mat-icon aria-hidden="false">phone</mat-icon>
+                  <a [href]="'tel:' + profile.phone" class="contact-link">{{ profile.phone }}</a>
                 </div>
-                <mat-divider></mat-divider>
-                <div *ngIf="isString(profile.skills[skillCategory][0])">
-                  <p-chip *ngFor="let skill of profile.skills[skillCategory]"
-                          [label]="asString(skill)"
-                          [image]="getSkillImage(skill)"
-                          [alt]="asString(skill)"
-                          class="grayscale-chip" />
+                <div class="icon-text">
+                  <mat-icon aria-hidden="false">email</mat-icon>
+                  <a [href]="'mailto:' + profile.email" class="contact-link">{{ profile.email }}</a>
                 </div>
-                <div *ngIf="!isString(profile.skills[skillCategory][0])">
-                  <div *ngFor="let skill of profile.skills[skillCategory]">
-                    <div *ngIf="!isString(skill)">
-                      <div class="icon-text">
-                        <p-avatar [image]="getSkillImage(asSkillDetails(skill).name)" styleClass="mr-2" size="normal" shape="circle" />
-                        <strong>{{ asSkillDetails(skill).name }}:</strong>
+                <div class="icon-buttons">
+                  <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer" class="icon-button">
+                    <fa-icon [icon]="faLinkedin" size="2x"></fa-icon>
+                  </a>
+                  <a [href]="profile.github" target="_blank" rel="noopener noreferrer" class="icon-button">
+                    <fa-icon [icon]="faGithub" size="2x"></fa-icon>
+                  </a>
+                </div>
+              </div>
+            </mat-card-content>
+          </p-fieldset>
+        </mat-card>
+        <!-- About Section -->
+        <mat-card class="profile-card" [@fadeIn]>
+          <mat-card-content>
+            <p-fieldset>
+              <ng-template pTemplate="header">
+                <div class="flex align-items-center gap-2 px-2">
+                  <mat-icon aria-hidden="false">person</mat-icon>
+                  <mat-card-title>About</mat-card-title>
+                </div>
+              </ng-template>
+              <div>
+                <p class="about-text">{{ profile.about }}</p>
+              </div>
+            </p-fieldset>
+          </mat-card-content>
+        </mat-card>
+        <!-- Technical Skills Section -->
+        <mat-card class="profile-card" id="skills" [@fadeIn]>
+          <mat-card-content>
+            <p-fieldset>
+              <ng-template pTemplate="header">
+                <div class="flex align-items-center gap-2 px-2">
+                  <mat-icon aria-hidden="false">code</mat-icon>
+                  <mat-card-title>Technical Skills</mat-card-title>
+                </div>
+              </ng-template>
+              <div class="skills-columns">
+                @for (column of skillColumns; track column) {
+                  <div class="skills-column">
+                    @for (skillCategory of column; track skillCategory) {
+                      <div class="skills-section">
+                        <div class="icon-text">
+                          <mat-icon aria-hidden="false">{{ skillIcons[skillCategory] }}</mat-icon>
+                          <h5 class="skills-heading">{{ skillCategory }}</h5>
+                        </div>
+                        <mat-divider></mat-divider>
+                        @if (isString(profile.skills[skillCategory][0])) {
+                          <div>
+                            @for (skill of profile.skills[skillCategory]; track skill) {
+                              <p-chip
+                                [label]="asString(skill)"
+                                [image]="getSkillImage(skill)"
+                                [alt]="asString(skill)"
+                                class="grayscale-chip" />
+                            }
+                          </div>
+                        }
+                        @if (!isString(profile.skills[skillCategory][0])) {
+                          <div>
+                            @for (skill of profile.skills[skillCategory]; track skill) {
+                              <div>
+                                @if (!isString(skill)) {
+                                  <div>
+                                    <div class="icon-text">
+                                      <p-avatar [image]="getSkillImage(asSkillDetails(skill).name)" styleClass="mr-2" size="normal" shape="circle" />
+                                      <strong>{{ asSkillDetails(skill).name }}:</strong>
+                                    </div>
+                                    <div>
+                                      @for (detail of asSkillDetails(skill).details; track detail) {
+                                        <p-chip [label]="detail" [image]="getSkillImage(detail)" class="grayscale-chip"
+                                          [alt]="detail" />
+                                      }
+                                    </div>
+                                  </div>
+                                }
+                                @if (isString(skill)) {
+                                  <div>
+                                    <p-chip [label]="asString(skill)" [image]="getSkillImage(skill)" [alt]="asString(skill)" />
+                                  </div>
+                                }
+                              </div>
+                            }
+                          </div>
+                        }
                       </div>
-                      <div>
-                        <p-chip *ngFor="let detail of asSkillDetails(skill).details" [label]="detail" [image]="getSkillImage(detail)" class="grayscale-chip"
-                          [alt]="detail" />
+                    }
+                  </div>
+                }
+              </div>
+            </p-fieldset>
+          </mat-card-content>
+        </mat-card>
+        <!-- Work Experience Section -->
+        <mat-card id="experience" class="profile-card" [@fadeIn]>
+          <mat-card-content>
+            <p-fieldset>
+              <ng-template pTemplate="header">
+                <div class="flex align-items-center gap-2 px-2">
+                  <mat-icon aria-hidden="false">work</mat-icon>
+                  <mat-card-title>Work Experience</mat-card-title>
+                </div>
+              </ng-template>
+              @for (job of profile.experience; track job) {
+                <div>
+                  <p-panel [toggleable]="true">
+                    <ng-template pTemplate="header">
+                      <div class="flex align-items-center gap-2">
+                        <p-avatar [image]="job.logo" size="large" shape="circle" />
+                        <span class="font-bold">{{ job.company }}</span>
+                      </div>
+                    </ng-template>
+                    <div class="project-content">
+                      <div class="card">
+                        <p-timeline [value]="job.projects" styleClass="customized-timeline">
+                          <ng-template pTemplate="marker" let-event>
+                            <p-avatar [image]="event.logo" shape="circle" />
+                          </ng-template>
+                          <ng-template pTemplate="content" let-event>
+                            <p-fieldset class="marginBottom">
+                              <ng-template pTemplate="header">
+                                <div class="flex align-items-center gap-2 px-2">
+                                  <span class="font-bold">| {{ event.projectTitle }}</span>
+                                </div>
+                              </ng-template>
+                              @if (event.client !== '') {
+                                <div class="card flex align-items-center gap-2 flex-wrap">
+                                  <p><strong>Client:</strong></p>
+                                  {{event.client}}
+                                </div>
+                              }
+                              <ul>
+                                @for (responsibility of event.responsibilities; track responsibility) {
+                                  <li>{{ responsibility }}</li>
+                                }
+                              </ul>
+                              <div class="card flex align-items-center gap-2 flex-wrap">
+                                <p><strong>Tech Stack:</strong></p>
+                                @for (tool of event.techStack; track tool) {
+                                  <p-chip [label]="tool" />
+                                }
+                              </div>
+                            </p-fieldset>
+                          </ng-template>
+                          <ng-template pTemplate="opposite" let-event>
+                            <div>{{event.duration.from}}</div>
+                            -
+                            <div>{{event.duration.to}}</div>
+                          </ng-template>
+                        </p-timeline>
                       </div>
                     </div>
-                    <div *ngIf="isString(skill)">
-                      <p-chip [label]="asString(skill)" [image]="getSkillImage(skill)" [alt]="asString(skill)" />
-                    </div>
+                  </p-panel>
+                </div>
+              }
+            </p-fieldset>
+          </mat-card-content>
+        </mat-card>
+        <!-- Personal Projects Section -->
+        @if (profile.personalProjects.length > 0) {
+          <mat-card id="projects" class="profile-card" [@fadeIn]>
+            <mat-card-content>
+              <p-fieldset>
+                <ng-template pTemplate="header">
+                  <div class="flex align-items-center gap-2 px-2">
+                    <mat-icon aria-hidden="false">folder_special</mat-icon>
+                    <mat-card-title>Personal Projects</mat-card-title>
+                  </div>
+                </ng-template>
+                @for (event of profile.personalProjects; track event) {
+                  <div>
+                    <p-panel [toggleable]="true">
+                      <ng-template pTemplate="header">
+                        <div class="flex align-items-center gap-2">
+                          <span class="font-bold">{{ event.projectTitle }}</span>
+                        </div>
+                      </ng-template>
+                      <div class="project-content">
+                        <div class="card">
+                          <p-fieldset class="marginBottom">
+                            <ul>
+                              @for (responsibility of event.responsibilities; track responsibility) {
+                                <li>{{ responsibility }}</li>
+                              }
+                            </ul>
+                            <div class="card flex align-items-center gap-2 flex-wrap">
+                              <p><strong>Tech Stack:</strong></p>
+                              @for (tool of event.techStack; track tool) {
+                                <p-chip [label]="tool" />
+                              }
+                            </div>
+                            @if (event.repoURL) {
+                              <div class="repo-link">
+                                <mat-icon aria-hidden="false">link</mat-icon>
+                                <a [href]="event.repoURL" target="_blank" rel="noopener noreferrer">View Repository</a>
+                              </div>
+                            }
+                          </p-fieldset>
+                        </div>
+                      </div>
+                    </p-panel>
+                  </div>
+                }
+              </p-fieldset>
+            </mat-card-content>
+          </mat-card>
+        }
+        <!-- Education Section -->
+        <mat-card id="education" class="profile-card" [@fadeIn]>
+          <mat-card-content>
+            <p-fieldset>
+              <ng-template pTemplate="header">
+                <div class="flex align-items-center gap-2 px-2">
+                  <mat-icon aria-hidden="false">school</mat-icon>
+                  <mat-card-title>Education</mat-card-title>
+                </div>
+              </ng-template>
+              @for (edu of profile.education; track edu) {
+                <div class="education-item">
+                  <h3 class="education-degree">{{ edu.degree }}</h3>
+                  <h4 class="education-major">{{ edu.major }}</h4>
+                  <div class="institution-info">
+                    <a [href]="edu.institution.website" target="_blank" rel="noopener noreferrer" class="institution-link">
+                      <p-avatar [image]="edu.institution.logo" shape="circle" size="large"></p-avatar>
+                      <span class="institution-name">{{ edu.institution.name }}</span>
+                    </a>
+                  </div>
+                  <div class="icon-text">
+                    <mat-icon aria-hidden="false">place</mat-icon>
+                    <p>{{ edu.institution.location }}</p>
+                  </div>
+                  <div class="icon-text">
+                    <mat-icon aria-hidden="false">event</mat-icon>
+                    <p>{{ edu.duration }}</p>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </p-fieldset>
-      </mat-card-content>
-    </mat-card>
-
-    <!-- Work Experience Section -->
-    <mat-card id="experience" class="profile-card" [@fadeIn]>
-      <mat-card-content>
-        <p-fieldset>
-          <ng-template pTemplate="header">
-            <div class="flex align-items-center gap-2 px-2">
-              <mat-icon aria-hidden="false">work</mat-icon>
-              <mat-card-title>Work Experience</mat-card-title>
-            </div>
-          </ng-template>
-          <div *ngFor="let job of profile.experience">
-            <p-panel [toggleable]="true">
-              <ng-template pTemplate="header">
-                <div class="flex align-items-center gap-2">
-                  <p-avatar [image]="job.logo" size="large" shape="circle" />
-                  <span class="font-bold">{{ job.company }}</span>
+              }
+            </p-fieldset>
+          </mat-card-content>
+        </mat-card>
+        <!-- Awards Section -->
+        @if (profile.awards.length > 0) {
+          <mat-card id="awards" class="profile-card" [@fadeIn]>
+            <mat-card-content>
+              <p-fieldset>
+                <ng-template pTemplate="header">
+                  <div class="flex align-items-center gap-2 px-2">
+                    <mat-icon aria-hidden="false">star</mat-icon>
+                    <mat-card-title>Awards</mat-card-title>
+                  </div>
+                </ng-template>
+                <div>
+                  @for (award of profile.awards; track award) {
+                    <p-chip class="grayscale-chip" [alt]="award">
+                      <table>
+                        <tr>
+                          <td><mat-icon aria-hidden="false">emoji_events</mat-icon></td>
+                          <td><p>{{ award }}</p></td>
+                        </tr>
+                      </table>
+                    </p-chip>
+                  }
                 </div>
-              </ng-template>
-              <div class="project-content">
-                <div class="card">
-                  <p-timeline [value]="job.projects" styleClass="customized-timeline">
-                    <ng-template pTemplate="marker" let-event>
-                      <p-avatar [image]="event.logo" shape="circle" />
-                    </ng-template>
-                    <ng-template pTemplate="content" let-event>
-                      <p-fieldset class="marginBottom">
-                        <ng-template pTemplate="header">
-                          <div class="flex align-items-center gap-2 px-2">
-                            <span class="font-bold">| {{ event.projectTitle }}</span>
-                          </div>
-                        </ng-template>
-                        <div class="card flex align-items-center gap-2 flex-wrap" *ngIf="event.client !== ''">
-                          <p><strong>Client:</strong></p>
-                          {{event.client}}
-                        </div>
-                        <ul>
-                          <li *ngFor="let responsibility of event.responsibilities">{{ responsibility }}</li>
-                        </ul>
-                        <div class="card flex align-items-center gap-2 flex-wrap">
-                          <p><strong>Tech Stack:</strong></p>
-                          <p-chip [label]="tool" *ngFor="let tool of event.techStack" />
-                        </div>
-                      </p-fieldset>
-                    </ng-template>
-                    <ng-template pTemplate="opposite" let-event>
-                      <div>{{event.duration.from}}</div>
-                      -
-                      <div>{{event.duration.to}}</div>
-                    </ng-template>
-                  </p-timeline>
-                </div>
-              </div>
-            </p-panel>
-          </div>
-        </p-fieldset>
-      </mat-card-content>
-    </mat-card>
-
-    <!-- Personal Projects Section -->
-    <mat-card id="projects" class="profile-card" [@fadeIn] *ngIf="profile.personalProjects.length > 0">
-      <mat-card-content>
-        <p-fieldset>
-          <ng-template pTemplate="header">
-            <div class="flex align-items-center gap-2 px-2">
-              <mat-icon aria-hidden="false">folder_special</mat-icon>
-              <mat-card-title>Personal Projects</mat-card-title>
-            </div>
-          </ng-template>
-          <div *ngFor="let event of profile.personalProjects">
-            <p-panel [toggleable]="true">
-              <ng-template pTemplate="header">
-                <div class="flex align-items-center gap-2">
-                  <span class="font-bold">{{ event.projectTitle }}</span>
-                </div>
-              </ng-template>
-              <div class="project-content">
-                <div class="card">
-                  <p-fieldset class="marginBottom">
-                    <ul>
-                      <li *ngFor="let responsibility of event.responsibilities">{{ responsibility }}</li>
-                    </ul>
-                    <div class="card flex align-items-center gap-2 flex-wrap">
-                      <p><strong>Tech Stack:</strong></p>
-                      <p-chip [label]="tool" *ngFor="let tool of event.techStack" />
-                    </div>
-                    <div class="repo-link" *ngIf="event.repoURL">
-                      <mat-icon aria-hidden="false">link</mat-icon>
-                      <a [href]="event.repoURL" target="_blank" rel="noopener noreferrer">View Repository</a>
-                    </div>
-                  </p-fieldset>
-                </div>
-              </div>
-            </p-panel>
-          </div>
-        </p-fieldset>
-      </mat-card-content>
-    </mat-card>
-
-    <!-- Education Section -->
-    <mat-card id="education" class="profile-card" [@fadeIn]>
-      <mat-card-content>
-        <p-fieldset>
-          <ng-template pTemplate="header">
-            <div class="flex align-items-center gap-2 px-2">
-              <mat-icon aria-hidden="false">school</mat-icon>
-              <mat-card-title>Education</mat-card-title>
-            </div>
-          </ng-template>
-          <div *ngFor="let edu of profile.education" class="education-item">
-            <h3 class="education-degree">{{ edu.degree }}</h3>
-            <h4 class="education-major">{{ edu.major }}</h4>
-            <div class="institution-info">
-              <a [href]="edu.institution.website" target="_blank" rel="noopener noreferrer" class="institution-link">
-                <p-avatar [image]="edu.institution.logo" shape="circle" size="large"></p-avatar>
-                <span class="institution-name">{{ edu.institution.name }}</span>
-              </a>
-            </div>
-            <div class="icon-text">
-              <mat-icon aria-hidden="false">place</mat-icon>
-              <p>{{ edu.institution.location }}</p>
-            </div>
-            <div class="icon-text">
-              <mat-icon aria-hidden="false">event</mat-icon>
-              <p>{{ edu.duration }}</p>
-            </div>
-          </div>
-        </p-fieldset>
-      </mat-card-content>
-    </mat-card>
-
-    <!-- Awards Section -->
-    <mat-card id="awards" class="profile-card" [@fadeIn] *ngIf="profile.awards.length > 0">
-      <mat-card-content>
-        <p-fieldset>
-          <ng-template pTemplate="header">
-            <div class="flex align-items-center gap-2 px-2">
-              <mat-icon aria-hidden="false">star</mat-icon>
-              <mat-card-title>Awards</mat-card-title>
-            </div>
-          </ng-template>
-          <div>
-            <p-chip *ngFor="let award of profile.awards" class="grayscale-chip" [alt]="award">
-              <table>
-                <tr>
-                  <td><mat-icon aria-hidden="false">emoji_events</mat-icon></td>
-                  <td><p>{{ award }}</p></td>
-                </tr>
-              </table>
-            </p-chip>
-          </div>
-        </p-fieldset>
-      </mat-card-content>
-    </mat-card>
-
-</div>
-
-</div>
-
-<div class="dock-window">
-  <p-dock [model]="items" [position]="dockPosition">
-    <ng-template pTemplate="item" let-item>
-      <div style="text-align: center;">
-        <fa-icon [icon]="item.faIcon" size="3x" (click)="scrollToFragment(item.target)" width="100%"></fa-icon>
-        <div class="p-dock-item-title">{{ item.label }}</div>
+              </p-fieldset>
+            </mat-card-content>
+          </mat-card>
+        }
       </div>
-    </ng-template>
-  </p-dock>
-</div>
+    </div>
+  }
+
+  <div class="dock-window">
+    <p-dock [model]="items" [position]="dockPosition">
+      <ng-template pTemplate="item" let-item>
+        <div style="text-align: center;">
+          <fa-icon [icon]="item.faIcon" size="3x" (click)="scrollToFragment(item.target)" width="100%"></fa-icon>
+          <div class="p-dock-item-title">{{ item.label }}</div>
+        </div>
+      </ng-template>
+    </p-dock>
+  </div>
