@@ -51,7 +51,6 @@ export class ProfileComponent implements OnInit {
   faLinkedin = faLinkedin;
   faGithub = faGithub;
   items: MenuItem[] | undefined;
-  dockPosition: 'bottom' | 'top' | 'left' | 'right' = 'left';
   skillIcons: { [key: string]: string } = {};
   skillColumns: any[][] = [];
 
@@ -66,10 +65,13 @@ export class ProfileComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: object
   ) { }
 
+  get dockPosition() {
+    return this.layoutService.dockPosition;
+  }
+
   ngOnInit() {
     this.profile = this.profileService.getProfile(this.getSubDomain());
     this.items = this.dockService.getDockItems(this.profile);
-    this.dockPosition = this.layoutService.dockPosition;
     this.skillIcons = this.skillService.getSkillIcons();
     this.skillColumns = this.skillService.getSkillColumns(this.profile.skills);
     this.titleService.setTitle(`${this.profile.name} – ${this.profile.role}`);
