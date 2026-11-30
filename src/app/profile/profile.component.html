@@ -137,7 +137,7 @@
               </ng-template>
               @for (job of profile.experience; track job) {
                 <div>
-                  <p-panel [toggleable]="true" [motionOptions]="{ duration: 400 }">
+                  <p-panel [toggleable]="true">
                     <ng-template pTemplate="header">
                       <div class="flex align-items-center gap-2">
                         <p-avatar [image]="job.logo" size="large" shape="circle" />
@@ -203,7 +203,7 @@
                 </ng-template>
                 @for (event of profile.personalProjects; track event) {
                   <div>
-                    <p-panel [toggleable]="true" [motionOptions]="{ duration: 400 }">
+                    <p-panel [toggleable]="true">
                       <ng-template pTemplate="header">
                         <div class="flex align-items-center gap-2">
                           <span class="font-bold">{{ event.projectTitle }}</span>
@@ -306,7 +306,7 @@
   <div class="dock-window">
     <p-dock [model]="items" [position]="dockPosition">
       <ng-template pTemplate="item" let-item>
-        <div style="text-align: center;">
+        <div class="dock-item-content">
           <fa-icon [icon]="item.faIcon" size="3x" (click)="scrollToFragment(item.target)" width="100%"></fa-icon>
           <div class="p-dock-item-title">{{ item.label }}</div>
         </div>
