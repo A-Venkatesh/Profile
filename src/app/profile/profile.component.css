@@ -193,6 +193,10 @@ p-avatar {
   box-shadow: none;
 }
 
+:host ::ng-deep .p-panel-content-container:is(.p-collapsible-enter-active, .p-collapsible-leave-active) {
+  animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
+}
+
 :host ::ng-deep .p-timeline-event-opposite,
 .p-timeline-event-content {
   flex: 0.095;

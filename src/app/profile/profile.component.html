@@ -137,7 +137,7 @@
               </ng-template>
               @for (job of profile.experience; track job) {
                 <div>
-                  <p-panel [toggleable]="true">
+                  <p-panel [toggleable]="true" [motionOptions]="{ duration: 400 }">
                     <ng-template pTemplate="header">
                       <div class="flex align-items-center gap-2">
                         <p-avatar [image]="job.logo" size="large" shape="circle" />
@@ -203,7 +203,7 @@
                 </ng-template>
                 @for (event of profile.personalProjects; track event) {
                   <div>
-                    <p-panel [toggleable]="true">
+                    <p-panel [toggleable]="true" [motionOptions]="{ duration: 400 }">
                       <ng-template pTemplate="header">
                         <div class="flex align-items-center gap-2">
                           <span class="font-bold">{{ event.projectTitle }}</span>
