@@ -9,7 +9,7 @@ export const venkatesh: Profile = {
   email: 'vkh@live.in',
   linkedin: 'https://www.linkedin.com/in/venkateshanbu',
   github: 'https://github.com/A-Venkatesh',
-  displayPicture: 'https://media.licdn.com/dms/image/v2/D5603AQE3s9kqPTToRQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1711751348767?e=1773878400&v=beta&t=V-Zc0HaTTsvUPH676mev04motWbQEfFBA6pMIfMMIwo',
+  displayPicture: 'https://avatars.githubusercontent.com/u/51654444?v=4',
   about: 'Technical Lead & Cloud-Native Engineer with 8+ years of experience designing secure, scalable microservices and enterprise-grade API platforms. Proven ability to drive end-to-end architecture, mentor teams, and deliver production-resilient systems aligned with business strategy. Expert in Java 21, Spring Boot 3, and Google Cloud Platform (GCP) services. Expertise in designing high-performing, scalable systems with security-first approach. Adhere to clean code principles, delivering bug-free, maintainable, and efficient software solutions. Proficient with modern technologies including Java, SQL, Typescript, Kotlin, Angular, Node.js, Azure, GCP, AWS, and comprehensive DevOps tools.',
   skills: {
     Languages: ['Java', 'SQL', 'Typescript', 'Kotlin'],

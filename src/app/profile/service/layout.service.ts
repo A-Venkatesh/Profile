@@ -1,4 +1,5 @@
-import { Injectable, HostListener } from '@angular/core';
+import { Injectable } from '@angular/core';
+import { fromEvent } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -6,24 +7,17 @@ import { Injectable, HostListener } from '@angular/core';
 export class LayoutService {
   dockPosition: 'bottom' | 'top' | 'left' | 'right' = 'left';
 
-  constructor() { 
+  constructor() {
     this.updateDockPosition();
+    if (typeof window !== 'undefined') {
+      fromEvent(window, 'resize').subscribe(() => this.updateDockPosition());
+    }
   }
 
   updateDockPosition() {
-    if (typeof window !== 'undefined') { 
+    if (typeof window !== 'undefined') {
       const screenWidth = window.innerWidth;
       this.dockPosition = screenWidth < 990 ? 'bottom' : 'left';
     }
-    else { 
-      console.log("Windows Undefined");
-    }
-  }
-
-  @HostListener('window:resize', ['$event'])
-  onResize() {
-    console.log("window size changed");
-    
-    this.updateDockPosition();
   }
 }
