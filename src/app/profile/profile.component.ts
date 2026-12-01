@@ -48,13 +48,14 @@ export class ProfileComponent implements OnInit {
   profile!: Profile;
   faLinkedin = faLinkedin;
   faGithub = faGithub;
-  items: MenuItem[] | undefined;
+  items: MenuItem[] = [];
   readonly dockPassThrough: DockPassThrough = {
     item: options => {
       // PrimeNG tracks the hovered index, but no longer styles its neighbors.
       const { instance, context } = options as typeof options & { instance: Dock; context: { index: number } };
-      const distance = Math.abs(instance.currentIndex - context.index);
-      return { 'data-dock-distance': instance.currentIndex >= 0 && distance <= 2 ? distance : null };
+      const currentIndex = instance.currentIndex();
+      const distance = Math.abs(currentIndex - context.index);
+      return { 'data-dock-distance': currentIndex >= 0 && distance <= 2 ? distance : null };
     }
   };
   skillIcons: { [key: string]: string } = {};
